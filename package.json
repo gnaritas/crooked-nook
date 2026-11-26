@@ -1,0 +1,9 @@
+{
+  "name": "crooked-nook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Crooked Nook (260 E Grand River Rd, Laingsburg MI 48848) — Laingsburg's only bookstore, opened 2026-11-21; new-storefront site (websites lane)",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /open
+Disallow: /pixel.gif
+Sitemap: https://crooked-nook-demo.up.railway.app/sitemap.xml

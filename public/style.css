@@ -1,0 +1,131 @@
+/* The Crooked Nook — Laingsburg MI · websites lane build 2026-11-26 (t_3d088cd3)
+   Design: "a roaming bookshop's new home" — deep pine ink, parchment, marigold trail.
+   Zero third-party assets: system serif display + system mono labels, all motifs are CSS. */
+:root{
+  --pine:#1d2e23; --pine-dk:#15221a; --pine-md:#27412f;
+  --paper:#f6efde; --paper-2:#eee3ca; --card:#fbf6ea;
+  --ink:#221d15; --ink-soft:#4a4436;
+  --marigold:#c9842b; --marigold-dk:#a86a1d; --plum:#6d3b5e;
+  --cream:#f3ead6; --rule:rgba(34,29,21,.22); --rule-cream:rgba(243,234,214,.32);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Monaco,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--serif)}
+.topline{height:4px;background:linear-gradient(90deg,var(--marigold),var(--plum)) }
+.skip{position:absolute;left:-9999px;top:0;background:var(--pine);color:var(--cream);padding:.6rem 1rem;z-index:5}
+.skip:focus{left:1rem;top:1rem}
+a{color:var(--pine-md);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--marigold-dk)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0 0 .6rem;letter-spacing:-.012em}
+h1{font-size:clamp(2.3rem,5.4vw,3.7rem)}
+h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1rem}
+.mono{font-family:var(--mono)}
+.lab{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--marigold-dk);margin:0 0 .5rem}
+.fine{font-size:.86rem;color:var(--ink-soft)}
+/* header */
+header.site{max-width:1160px;margin:0 auto;padding:1.1rem 1.5rem .4rem;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.6rem 1.4rem}
+.brand{margin:0;font-size:1.02rem;letter-spacing:.06em}
+.brand a{text-decoration:none;color:var(--ink)}
+.brand em{font-style:normal;color:var(--marigold-dk)}
+header.site nav p{margin:0;display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;align-items:center;font-size:.95rem}
+header.site nav a{text-decoration:none;color:var(--ink);border-bottom:1px solid transparent}
+header.site nav a:hover{color:var(--marigold-dk);border-bottom-color:var(--marigold)}
+/* buttons */
+.btn{display:inline-block;background:var(--marigold);color:var(--ink);font-family:var(--mono);font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;padding:.78rem 1.25rem;border:1px solid var(--marigold-dk);text-decoration:none;border-radius:2px}
+.btn:hover{background:var(--marigold-dk);color:var(--cream);border-color:var(--marigold-dk)}
+.btn.sm{padding:.42rem .7rem;font-size:.74rem}
+.ghost{display:inline-block;color:var(--cream);font-family:var(--mono);font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;padding:.78rem 1.25rem;border:1px solid var(--rule-cream);text-decoration:none;border-radius:2px}
+.ghost:hover{border-color:var(--marigold);color:var(--marigold)}
+/* hero — the night bus stop at the edge of town: a pine band with the dashed route arriving at a pin */
+.hero{background:
+  radial-gradient(1.5px 1.5px at 12% 22%,rgba(243,234,214,.55) 55%,transparent 60%),
+  radial-gradient(1px 1px at 31% 64%,rgba(243,234,214,.4) 55%,transparent 60%),
+  radial-gradient(1.5px 1.5px at 55% 18%,rgba(243,234,214,.45) 55%,transparent 60%),
+  radial-gradient(1px 1px at 72% 42%,rgba(243,234,214,.35) 55%,transparent 60%),
+  radial-gradient(1px 1px at 88% 28%,rgba(243,234,214,.45) 55%,transparent 60%),
+  radial-gradient(1px 1px at 44% 78%,rgba(201,132,43,.4) 55%,transparent 60%),
+  radial-gradient(1.5px 1.5px at 64% 84%,rgba(243,234,214,.3) 55%,transparent 60%),
+  linear-gradient(160deg,var(--pine) 0%,var(--pine-dk) 78%);
+  color:var(--cream);position:relative;overflow:hidden}
+.hero-inner{max-width:1160px;margin:0 auto;padding:4.4rem 1.5rem 4.9rem;position:relative}
+.hero .lab{color:var(--marigold)}
+.hero h1{color:var(--cream);max-width:16ch}
+.hero .sub{max-width:56ch;color:#e4dcc6;font-size:1.13rem;margin-top:1.1rem}
+.route{position:absolute;left:0;right:0;bottom:2.1rem;height:2px;background:repeating-linear-gradient(90deg,var(--marigold) 0 14px,transparent 14px 30px);opacity:.85}
+.route::after{content:"";position:absolute;right:9%;top:-11px;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--plum);border:2px solid var(--cream);box-shadow:0 0 0 4px rgba(109,59,94,.35)}
+.hero-cta{margin-top:1.6rem;display:flex;gap:.8rem;flex-wrap:wrap}
+/* generic page shell */
+main{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:2.6rem 1.5rem 3.4rem}
+.page{max-width:72ch}
+.page.wide{max-width:980px}
+.crumb{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 1.4rem}
+.crumb a{color:var(--ink-soft)}
+/* framed panels — passe-partout frames, marigold corner ticks */
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;max-width:1160px;margin:0 auto;padding:2.6rem 1.5rem}
+.frame{position:relative;background:var(--card);border:1px solid var(--rule);padding:1.7rem 1.5rem 1.4rem}
+.frame::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,132,43,.4);pointer-events:none}
+.frame h2,.frame h3{margin-top:.1rem}
+.frame p:last-child{margin-bottom:0}
+.frame .more{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+/* shelf band — the graphic identity: book spines in shelf colours */
+.shelf{height:26px;background:repeating-linear-gradient(90deg,
+  var(--pine-md) 0 9px,var(--marigold) 9px 16px,var(--plum) 16px 23px,var(--paper-2) 23px 29px,
+  var(--pine) 29px 41px,var(--marigold-dk) 41px 47px,var(--plum) 47px 58px,var(--pine-md) 58px 71px);
+  border-top:1px solid var(--rule);border-bottom:3px solid var(--pine-dk)}
+/* story + route timeline */
+.band{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--paper-2)}
+.band .band-grid{max-width:1160px;margin:0 auto;padding:3.1rem 1.5rem;display:grid;grid-template-columns:1.25fr 1fr;gap:2.6rem;align-items:center}
+.band-copy{max-width:58ch}
+.band h2{color:var(--pine)}
+.quote{font-size:1.24rem;font-style:italic;color:var(--pine);border-left:3px solid var(--marigold);padding:.2rem 0 .2rem 1.1rem;margin:1.2rem 0}
+.quote cite{display:block;font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:.4rem}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px dashed var(--marigold-dk)}
+.timeline li{position:relative;padding:0 0 1.5rem 1.1rem}
+.timeline li::before{content:"";position:absolute;left:-1.75rem;top:.35rem;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--pine-md)}
+.timeline li.now::before{background:var(--plum);border-color:var(--marigold-dk)}
+.timeline .when{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--marigold-dk);display:block}
+.timeline strong{color:var(--pine)}
+/* map */
+.band-map{min-width:0}
+.band-map iframe,.map-tall iframe{width:100%;height:330px;border:1px solid var(--rule);display:block;background:var(--paper-2)}
+.map-tall iframe{height:390px}
+.mapcap{font-family:var(--mono);font-size:.76rem;letter-spacing:.05em;color:var(--ink-soft);margin-top:.5rem}
+/* ticket cards for events */
+.stub{position:relative;background:var(--card);border:1px dashed var(--marigold-dk);padding:1.4rem 1.5rem;margin:0 0 1.1rem}
+.stub::before,.stub::after{content:"";position:absolute;top:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:var(--paper)}
+.stub::before{left:-9px;border:1px dashed var(--marigold-dk)}
+.stub::after{right:-9px;border:1px dashed var(--marigold-dk)}
+.stub h3{margin-bottom:.2rem;color:var(--pine)}
+/* contact form */
+.cform p{margin:0 0 1rem}
+.cform label{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem;color:var(--pine)}
+.cform .fine{text-transform:none;letter-spacing:0;display:inline}
+.cform input,.cform textarea{width:100%;max-width:560px;padding:.7rem .8rem;font:1rem/1.5 var(--serif);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:2px}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--marigold);border-color:var(--marigold-dk)}
+.addr{font-size:1.2rem;color:var(--pine);margin:0 0 .4rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:start}
+/* footer */
+footer{margin-top:3rem;background:var(--pine-dk);color:var(--cream);padding:2.6rem 1.5rem 2.9rem}
+footer .footline{max-width:1160px;margin:0 auto;font-size:.92rem;color:#e0d8c2;line-height:1.7}
+footer a{color:var(--cream)}
+footer a:hover{color:var(--marigold)}
+footer .fine{font-size:.8rem}
+/* lists on content pages */
+.tickle{list-style:none;margin:0 0 1.2rem;padding:0}
+.tickle li{padding:.2rem 0 .2rem 1.5rem;position:relative}
+.tickle li::before{content:"✦";position:absolute;left:0;color:var(--marigold-dk)}
+/* 404 */
+.oops h1{font-size:clamp(2.6rem,7vw,4.4rem)}
+@media (max-width:880px){
+  .panels{grid-template-columns:1fr}
+  .band .band-grid,.cols{grid-template-columns:1fr}
+  .band-map{margin-top:1.2rem}
+  header.site{flex-direction:column;align-items:flex-start}
+  .hero-inner{padding:3.2rem 1.5rem 4.2rem}
+  .route{bottom:1.6rem}
+}
