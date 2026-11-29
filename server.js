@@ -37,10 +37,10 @@ function funnelTags(url, req, ua) {
   const q = url.searchParams;
   const t = (k) => (q.get(k) || "").replace(/[^\w.-]/g, "").slice(0, 96);
   const utm = ["utm_source", "utm_medium", "utm_content", "utm_term", "utm_campaign"].map((k) => q.get(k)).filter(Boolean);
-  if (utm.length) console.log(`CLICK path=${url.pathname} ${utm.map((v) => encodeURIComponent(String(v)).slice(0, 120)).join(" ")} ip=${req.ip} ua=${ua.slice(0, 250)}`);
+  if (utm.length) console.log("CLICK " + "crooked-nook" + " " + JSON.stringify({ c: t("utm_content").slice(0, 120), path: url.pathname.slice(0, 100), ip: req.ip, ua: ua.slice(0, 60), ts: new Date().toISOString() }));
   const tok = t("t") || (q.get("utm_content") || "");
   const ref = (req.headers.referer || "").slice(0, 300);
-  console.log(`OPEN path=${url.pathname}${tok ? ` t=${tok}` : ""} ref=${encodeURIComponent(ref)} ip=${req.ip} ua=${ua.slice(0, 250)}`);
+  // funnel OPEN semantics: only the /open pixel logs OPEN; per-request line removed so asset loads never count as opens (t_cad1f16e 2026-11-28)
 }
 
 function serveStatic(url, req, res) {
@@ -121,7 +121,7 @@ const server = http.createServer((req, res) => {
     // Email open pixel: 1x1 GIF. Token in ?t= or utm_content — joinable to the pitch row.
     const q = url.searchParams;
     const tok = (q.get("t") || q.get("utm_content") || "").replace(/[^\w.-]/g, "").slice(0, 96);
-    console.log(`OPEN pixel t=${tok} ref=${encodeURIComponent((req.headers.referer || "").slice(0, 300))} ip=${req.ip} ua=${ua.slice(0, 250)}`);
+    console.log("OPEN " + "crooked-nook" + " " + JSON.stringify({ t: tok, ref: encodeURIComponent((req.headers.referer || "").slice(0, 300)), ip: req.ip, ua: ua.slice(0, 60), ts: new Date().toISOString() }));
     res.writeHead(200, { "Content-Type": "image/gif", "Cache-Control": "no-store", "X-Robots-Tag": NO_ROBOTS });
     res.end(readFileSync(join(ROOT, "pixel.gif")));
     return;
